@@ -221,7 +221,7 @@ export function translateAuthError(message: string | undefined, fallback: string
   const msg = (message || '').toLowerCase();
   if (!msg) return fallback;
   if (msg.includes('provider is not enabled') || msg.includes('unsupported provider')) {
-    return 'Login com Google ainda não está ativado no Supabase deste projeto. Ative o provedor Google em Authentication > Providers no painel do Supabase.';
+    return 'O provedor de login com Google precisa estar ativado nas configurações de autenticação.';
   }
   if (msg.includes('rate limit')) {
     return 'Limite de solicitações atingido. Aguarde alguns minutos antes de tentar novamente.';

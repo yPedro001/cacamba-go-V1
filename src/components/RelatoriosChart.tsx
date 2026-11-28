@@ -75,10 +75,26 @@ export default function RelatoriosChart({
   barSelecionada,
   onSelectBar,
 }: RelatoriosChartProps) {
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const safeData = Array.isArray(data) && data.length > 0 ? data : [];
+
+  if (!mounted) {
+    return (
+      <div className="h-full w-full flex items-center justify-center text-xs text-muted-foreground animate-pulse">
+        Carregando gráfico financeiro...
+      </div>
+    );
+  }
+
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer width="100%" height="100%" minHeight={240}>
       <BarChart
-        data={data}
+        data={safeData}
         margin={{ top: 10, right: 16, left: 0, bottom: 4 }}
         onClick={(chartData) => {
           if (chartData?.activeLabel != null) {

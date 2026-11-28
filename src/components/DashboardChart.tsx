@@ -22,9 +22,27 @@ interface DashboardChartProps {
 }
 
 export default function DashboardChart({ data }: DashboardChartProps) {
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const safeData = Array.isArray(data) && data.length > 0
+    ? data
+    : [{ name: "Mês Atual", Arrecadação: 0, Gastos: 0 }];
+
+  if (!mounted) {
+    return (
+      <div className="h-full w-full flex items-center justify-center text-xs text-muted-foreground animate-pulse">
+        Carregando gráfico...
+      </div>
+    );
+  }
+
   return (
-    <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+    <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+      <BarChart data={safeData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
         <XAxis
           dataKey="name"

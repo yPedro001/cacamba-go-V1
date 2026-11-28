@@ -33,7 +33,7 @@ const badgeMetodo: Record<MetodoPagamento, string> = {
   boleto: 'bg-muted text-muted-foreground border-border',
 };
 
-function getStatusBadge(status: Locacao['status']) {
+function getStatusBadge(status?: Locacao['status'] | string) {
   switch (status) {
     case 'entrega_pendente':
       return <Badge variant="info">Entrega Pendente</Badge>;
@@ -48,7 +48,7 @@ function getStatusBadge(status: Locacao['status']) {
     case 'cancelada':
       return <Badge variant="secondary">Cancelada</Badge>;
     default:
-      return <Badge variant="outline">{status}</Badge>;
+      return <Badge variant="outline">{status || 'Pendente'}</Badge>;
   }
 }
 
@@ -71,12 +71,15 @@ export default function AlugueisPage() {
 
   const cacambaMap = useMemo(() => {
     const map = new Map<string, string>();
-    cacambas.forEach((c) => map.set(c.id, c.codigo));
+    (cacambas || []).forEach((c) => {
+      if (c && c.id) map.set(c.id, c.codigo);
+    });
     return map;
   }, [cacambas]);
 
   const getCacambasLabel = (loc: Locacao) => {
-    const ids = loc.cacambaIds?.length ? loc.cacambaIds : loc.cacambaId ? [loc.cacambaId] : [];
+    if (!loc) return '1 un.';
+    const ids = Array.isArray(loc.cacambaIds) && loc.cacambaIds.length ? loc.cacambaIds : loc.cacambaId ? [loc.cacambaId] : [];
     const codes = ids.map((id) => cacambaMap.get(id)).filter(Boolean) as string[];
     if (codes.length > 0) return codes.join(', ');
     return `${loc.quantidadeCacambas ?? 1} un.`;
@@ -103,9 +106,9 @@ export default function AlugueisPage() {
   };
 
   const filteredLocacoes = useMemo(() => {
-    return [...locacoes]
-      .filter((l) => (filter === 'todos' ? true : l.status === filter))
-      .sort((a, b) => (b.dataRetirada || '').localeCompare(a.dataRetirada || ''));
+    return (locacoes || [])
+      .filter((l) => Boolean(l && (filter === 'todos' ? true : l.status === filter)))
+      .sort((a, b) => String(b?.dataRetirada || '').localeCompare(String(a?.dataRetirada || '')));
   }, [locacoes, filter]);
 
   const renderAdvanceButton = (loc: Locacao, fullWidth = false) => {

@@ -269,6 +269,18 @@ export function useAuthActions() {
       if (code === 'auth/popup-closed-by-user') {
         return { success: false, error: 'O login com Google foi cancelado.' };
       }
+      if (code === 'auth/popup-blocked') {
+        return {
+          success: false,
+          error: 'O popup de autenticação do Google foi bloqueado pelo seu navegador. Permita popups para este site ou toque no botão novamente.',
+        };
+      }
+      if (code === 'auth/network-request-failed') {
+        return {
+          success: false,
+          error: 'Falha de conexão com os serviços do Google. Verifique sua rede e tente novamente.',
+        };
+      }
       if (code === 'auth/unauthorized-domain') {
         return {
           success: false,
