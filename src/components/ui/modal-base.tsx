@@ -83,15 +83,15 @@ export function ModalBase({
             </div>
 
             {(title || !hideCloseButton) && (
-              <div className="flex items-start justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-border/70 shrink-0">
+              <div className="flex items-start justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3.5 border-b border-border/70 shrink-0">
                 <div className="min-w-0 flex-1 space-y-0.5">
                   {title && (
-                    <Dialog.Title className="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug break-words">
+                    <Dialog.Title className="font-display text-base sm:text-xl font-bold tracking-tight text-foreground leading-snug break-words">
                       {title}
                     </Dialog.Title>
                   )}
                   {subtitle && (
-                    <Dialog.Description className="text-xs text-muted-foreground font-medium">
+                    <Dialog.Description className="text-xs text-muted-foreground font-medium line-clamp-2">
                       {subtitle}
                     </Dialog.Description>
                   )}
@@ -104,7 +104,7 @@ export function ModalBase({
                     size="icon"
                     onClick={onClose}
                     aria-label="Fechar modal"
-                    className="h-10 w-10 rounded-lg text-muted-foreground hover:text-foreground shrink-0"
+                    className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground shrink-0"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </Button>
@@ -112,12 +112,12 @@ export function ModalBase({
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-3.5 sm:px-6 sm:py-5">
               {children}
             </div>
 
             {footer && (
-              <div className="shrink-0 sticky bottom-0 border-t border-border/70 bg-inherit px-4 py-3 sm:px-6 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+              <div className="shrink-0 sticky bottom-0 border-t border-border/70 bg-card px-4 py-2.5 sm:px-6 sm:py-3.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex flex-row items-center justify-end gap-2.5 [&>button]:flex-1 sm:[&>button]:flex-initial">
                 {footer}
               </div>
             )}

@@ -15,7 +15,6 @@ import { useSearchParams } from 'next/navigation';
 import { Locacao, MapColor } from '@/core/domain/types';
 import {
   MapPin,
-  SlidersHorizontal,
   X,
   Navigation,
   ExternalLink,
@@ -24,7 +23,6 @@ import {
   History,
   Phone,
   AlertTriangle,
-  Crosshair,
 } from 'lucide-react';
 
 const ACTIVE_MAP_STATUS_KEYS: Exclude<MapColor, 'verde'>[] = [
@@ -172,48 +170,29 @@ export default function MapaView() {
 
   return (
     <div className="space-y-4 w-full" data-map-v3="true">
-      {/* Cabeçalho operacional único */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      {/* Cabeçalho operacional único (controles de localização e filtro consolidados no mapa) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Mapa de Operações
-          </h2>
+          </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
             Localize caçambas, trace rotas e acompanhe entregas e retiradas do dia.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        {hasActiveFilters && (
           <Button
             type="button"
-            variant="outline"
-            onClick={() => controller.locate()}
-            className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
+            variant="ghost"
+            size="sm"
+            onClick={() => controller.clearFilters()}
+            className="min-h-[38px] text-destructive hover:text-destructive self-start sm:self-auto"
           >
-            <Crosshair className="w-4 h-4 mr-2 text-primary" />
-            Localizar
+            <X className="w-4 h-4 mr-1.5" />
+            Limpar Filtros
           </Button>
-          <Button
-            type="button"
-            variant={controller.showFilters ? 'default' : 'outline'}
-            onClick={() => controller.setShowFilters(!controller.showFilters)}
-            className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
-          >
-            <SlidersHorizontal className="w-4 h-4 mr-2" />
-            Filtros
-          </Button>
-          {hasActiveFilters && (
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => controller.clearFilters()}
-              className="min-h-[44px] text-destructive hover:text-destructive whitespace-nowrap"
-            >
-              <X className="w-4 h-4 mr-1.5" />
-              Limpar
-            </Button>
-          )}
-        </div>
+        )}
       </div>
 
       {/* Barra única de status clicáveis (sem legenda duplicada dentro do mapa) */}
@@ -266,7 +245,7 @@ export default function MapaView() {
 
       {/* Canvas do mapa */}
       <div className="w-full relative">
-        <div className="relative w-full h-[52dvh] min-h-[340px] max-h-[540px] lg:h-[62dvh] lg:max-h-[660px] overflow-hidden rounded-xl border border-border shadow-md bg-muted">
+        <div className="relative w-full h-[58dvh] min-h-[380px] lg:h-[64dvh] lg:max-h-[660px] overflow-hidden rounded-xl border border-border shadow-md bg-muted">
           <MapComponent
             controller={controller}
             onSelectCacamba={(cab) => setSelectedCacambaId(cab.id)}

@@ -64,6 +64,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [authChecked, setAuthChecked] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [quickRentalOpen, setQuickRentalOpen] = useState(false);
+  const [retryingSync, setRetryingSync] = useState(false);
+
+  const handleRetryCloudSync = async () => {
+    if (!usuarioAtual || retryingSync) return;
+    setRetryingSync(true);
+    try {
+      await carregarDadosDoUsuario(usuarioAtual.id, usuarioAtual.email, usuarioAtual.nome);
+    } catch (e) {
+      console.error("[AppShell] Falha ao reconectar:", e);
+    } finally {
+      setRetryingSync(false);
+    }
+  };
 
   const isPublicAuthRoute = pathname === "/login" || pathname.startsWith("/auth/callback");
 
@@ -265,12 +278,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {syncPaused && (
               <div
                 role="status"
-                className="bg-status-warning-bg text-status-warning-ink border-b border-amber-500/30 px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 text-center"
+                className="bg-status-warning-bg text-status-warning-ink border-b border-amber-500/30 px-3 sm:px-4 py-2 text-xs font-medium flex flex-wrap items-center justify-center gap-2 text-center"
               >
                 <CloudOff className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Falha ao ler perfil na nuvem no login. Exibindo cache local com envio remoto pausado para proteger seus dados.
+                  Falha ao ler perfil na nuvem. Exibindo cache local com envio pausado para proteger dados.
                 </span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={retryingSync}
+                  onClick={handleRetryCloudSync}
+                  className="h-6 px-2 text-[11px] font-semibold border-amber-500/40 text-status-warning-ink hover:bg-amber-500/20 shrink-0"
+                >
+                  {retryingSync ? (
+                    <>
+                      <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                      Reconectando...
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="h-3 w-3 mr-1" />
+                      Reconectar
+                    </>
+                  )}
+                </Button>
               </div>
             )}
 

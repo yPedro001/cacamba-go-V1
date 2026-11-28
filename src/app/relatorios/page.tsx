@@ -367,75 +367,74 @@ export default function RelatoriosPage() {
 
       {activeTab === 'visao-geral' && (
         <div className="space-y-6">
-          {/* 4 KPIs do período filtrado */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="border-success/25">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-success" />
-                  Faturamento Bruto
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-success tabular-nums">
-                  R$ {faturamentoBruto.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+          {/* 4 KPIs do período filtrado (2x2 no mobile, 4x1 no desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <Card className="border-success/25 p-3 sm:p-5 space-y-1.5 sm:space-y-2">
+              <div className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <TrendingUp className="h-3.5 w-3.5 text-success shrink-0" />
+                <span className="truncate">Fat. Bruto</span>
+              </div>
+              <div>
+                <div className="text-lg sm:text-2xl font-bold text-success tabular-nums truncate">
+                  R$ {faturamentoBruto.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {locacoesReceita.length} contrato(s) pago(s) no período
+                <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+                  {locacoesReceita.length} contrato(s)
                 </p>
-              </CardContent>
+              </div>
             </Card>
 
-            <Card className="border-warning/25">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                  <CreditCard className="h-4 w-4 text-warning" />
-                  Taxas de Cartão
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-warning tabular-nums">
-                  R$ {totalTaxas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+            <Card className="border-warning/25 p-3 sm:p-5 space-y-1.5 sm:space-y-2">
+              <div className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <CreditCard className="h-3.5 w-3.5 text-warning shrink-0" />
+                <span className="truncate">Taxas Cartão</span>
+              </div>
+              <div>
+                <div className="text-lg sm:text-2xl font-bold text-warning tabular-nums truncate">
+                  R$ {totalTaxas.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">Descontado nas operadoras</p>
-              </CardContent>
+                <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+                  Operadoras
+                </p>
+              </div>
             </Card>
 
-            <Card className="border-info/25">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-info" />
-                  Faturamento Líquido
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-info tabular-nums">
-                  R$ {faturamentoLiquido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+            <Card className="border-info/25 p-3 sm:p-5 space-y-1.5 sm:space-y-2">
+              <div className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <DollarSign className="h-3.5 w-3.5 text-info shrink-0" />
+                <span className="truncate">Fat. Líquido</span>
+              </div>
+              <div>
+                <div className="text-lg sm:text-2xl font-bold text-info tabular-nums truncate">
+                  R$ {faturamentoLiquido.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">Receita após taxas</p>
-              </CardContent>
+                <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+                  Pós-taxas
+                </p>
+              </div>
             </Card>
 
-            <Card className={lucroLiquido < 0 ? 'border-destructive/30' : 'border-primary/25'}>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                  <TrendingDown className="h-4 w-4 text-destructive" />
-                  Resultado do Período
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+            <Card className={cn(
+              'p-3 sm:p-5 space-y-1.5 sm:space-y-2',
+              lucroLiquido < 0 ? 'border-destructive/30' : 'border-primary/25'
+            )}>
+              <div className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                <TrendingDown className="h-3.5 w-3.5 text-destructive shrink-0" />
+                <span className="truncate">Resultado</span>
+              </div>
+              <div>
                 <div
                   className={cn(
-                    'text-2xl font-bold tabular-nums',
+                    'text-lg sm:text-2xl font-bold tabular-nums truncate',
                     lucroLiquido < 0 ? 'text-destructive' : 'text-foreground'
                   )}
                 >
-                  R$ {lucroLiquido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                  R$ {lucroLiquido.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1 tabular-nums">
-                  Gastos filtrados: R$ {gastosDoPeriodo.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 tabular-nums truncate">
+                  Gastos: R$ {gastosDoPeriodo.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                 </p>
-              </CardContent>
+              </div>
             </Card>
           </div>
 

@@ -405,14 +405,14 @@ export function LocacaoModal({
               type="button"
               variant="outline"
               onClick={handleAttemptClose}
-              className="w-full sm:w-auto"
+              className="min-h-[44px]"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               form="locacao-form"
-              className="w-full sm:w-auto"
+              className="min-h-[44px]"
             >
               {locacao?.id ? "Salvar Alterações" : "Confirmar Locação"}
             </Button>

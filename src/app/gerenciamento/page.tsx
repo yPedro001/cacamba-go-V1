@@ -59,29 +59,35 @@ export default function GerenciamentoPage() {
               />
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              <Button
-                type="button"
-                onClick={inventory.exportPDF}
-                variant="outline"
-                className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
-              >
-                <Download className="h-4 w-4 mr-1.5 text-destructive" />
-                PDF
-              </Button>
-              <Button
-                type="button"
-                onClick={inventory.exportExcel}
-                variant="outline"
-                className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
-              >
-                <Download className="h-4 w-4 mr-1.5 text-success" />
-                Excel
-              </Button>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Button
+                  type="button"
+                  onClick={inventory.exportPDF}
+                  variant="outline"
+                  size="sm"
+                  title="Exportar frota em PDF"
+                  className="min-h-[40px] px-2.5 text-xs whitespace-nowrap"
+                >
+                  <Download className="h-3.5 w-3.5 mr-1 text-destructive" />
+                  PDF
+                </Button>
+                <Button
+                  type="button"
+                  onClick={inventory.exportExcel}
+                  variant="outline"
+                  size="sm"
+                  title="Exportar frota em Excel"
+                  className="min-h-[40px] px-2.5 text-xs whitespace-nowrap"
+                >
+                  <Download className="h-3.5 w-3.5 mr-1 text-success" />
+                  Excel
+                </Button>
+              </div>
               <Button
                 type="button"
                 onClick={() => inventory.handleOpenModal()}
-                className="min-h-[44px] w-full sm:w-auto whitespace-nowrap"
+                className="min-h-[40px] sm:min-h-[44px] flex-1 sm:flex-none whitespace-nowrap font-semibold"
               >
                 <Plus className="h-4 w-4 mr-1.5" />
                 Nova Caçamba

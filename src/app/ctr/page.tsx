@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -19,6 +20,7 @@ import { CTR, CTRPayload, LocalDescarte } from '@/core/domain/ctr-types';
 import { FileText, Plus, Loader2, AlertCircle } from 'lucide-react';
 
 export default function CTRPage() {
+  const router = useRouter();
   const ctrController = useCTRController();
   const {
     ctrs,
@@ -321,10 +323,44 @@ export default function CTRPage() {
         </TabsContent>
 
         <TabsContent value="emitir" className="mt-6">
-          <div className="text-center py-12 text-muted-foreground">
-            <FileText size={48} className="mx-auto mb-4 opacity-20" />
-            <p className="font-bold">Clique em &ldquo;Emitir CTR&rdquo; para criar um novo documento</p>
-          </div>
+          {locaisDescarte.length === 0 ? (
+            <Card className="p-6 sm:p-8 text-center border-amber-500/30 bg-amber-500/5 max-w-lg mx-auto space-y-4">
+              <div className="h-12 w-12 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto">
+                <AlertCircle className="h-6 w-6" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-bold text-foreground">Local de Descarte Obrigatório</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Para emitir o manifesto oficial de transporte de resíduos (CTR), é necessário cadastrar ao menos um ponto de descarte ou aterro licenciado.
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={() => router.push('/perfil')}
+                className="min-h-[44px] font-semibold"
+              >
+                Cadastrar Local de Descarte
+              </Button>
+            </Card>
+          ) : (
+            <div className="text-center py-10 sm:py-14 text-muted-foreground space-y-4">
+              <FileText size={48} className="mx-auto mb-2 opacity-30 text-primary" />
+              <div className="space-y-1">
+                <p className="text-base font-bold text-foreground">Pronto para emitir</p>
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto">
+                  Gere o manifesto com preenchimento automático de cliente, obra e dados da transportadora.
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={openEmitModal}
+                className="min-h-[44px] font-semibold px-6"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Iniciar Emissão de CTR
+              </Button>
+            </div>
+          )}
         </TabsContent>
       </Tabs>
 

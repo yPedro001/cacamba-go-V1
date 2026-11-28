@@ -155,95 +155,125 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* GRADE DE KPIS PRINCIPAIS (4 CARDS) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* PRIORIDADES OPERACIONAIS DE HOJE (BANNER RÁPIDO MOBILE) */}
+      <div className="sm:hidden grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          onClick={() => router.push('/mapa?filtro=azul')}
+          className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-blue-500/25 bg-blue-500/10 text-center active:scale-95 transition-transform min-h-[58px]"
+        >
+          <span className="text-[10px] font-semibold text-blue-400 uppercase tracking-tight">Entregas</span>
+          <span className="text-lg font-bold text-foreground tabular-nums">{stats.acoes.entregas}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => router.push('/mapa?filtro=vermelho')}
+          className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 text-center active:scale-95 transition-transform min-h-[58px]"
+        >
+          <span className="text-[10px] font-semibold text-amber-400 uppercase tracking-tight">Retiradas</span>
+          <span className="text-lg font-bold text-amber-400 tabular-nums">{stats.acoes.retiradas}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => router.push('/alugueis')}
+          className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-destructive/25 bg-status-danger-bg text-center active:scale-95 transition-transform min-h-[58px]"
+        >
+          <span className="text-[10px] font-semibold text-status-danger-ink uppercase tracking-tight">Atrasadas</span>
+          <span className="text-lg font-bold text-status-danger-ink tabular-nums">{stats.atrasadasCount}</span>
+        </button>
+      </div>
+
+      {/* GRADE DE KPIS PRINCIPAIS (2x2 NO MOBILE, 4x1 NO DESKTOP) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Capacidade do Pátio */}
-        <Card className="p-5 space-y-3">
+        <Card className="p-3.5 sm:p-5 space-y-2 sm:space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Ocupação da Frota
+            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider line-clamp-1">
+              Ocupação Frota
             </span>
-            <div className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-              <TruckIcon className="h-4 w-4" />
+            <div className="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+              <TruckIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
           <div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold tabular-nums text-foreground">{stats.emUso}</span>
-              <span className="text-sm font-medium text-muted-foreground">/ {stats.total} caçambas</span>
+            <div className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="text-xl sm:text-3xl font-bold tabular-nums text-foreground">{stats.emUso}</span>
+              <span className="text-xs sm:text-sm font-medium text-muted-foreground">/ {stats.total}</span>
             </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden mt-3">
+            <div className="h-1.5 sm:h-2 w-full bg-muted rounded-full overflow-hidden mt-2 sm:mt-3">
               <div
                 className="h-full bg-primary transition-all duration-500 rounded-full"
                 style={{ width: `${Math.min(100, Math.max(0, stats.percent))}%` }}
               />
             </div>
-            <p className="text-xs text-muted-foreground mt-2">
-              {stats.disponivel} disponíveis no pátio ({stats.percent}% em uso)
+            <p className="text-[10px] sm:text-xs text-muted-foreground mt-1.5 sm:mt-2 line-clamp-1">
+              {stats.disponivel} livres ({stats.percent}% uso)
             </p>
           </div>
         </Card>
 
         {/* Receita Realizada */}
-        <Card className="p-5 space-y-3">
+        <Card className="p-3.5 sm:p-5 space-y-2 sm:space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Receita Realizada
+            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider line-clamp-1">
+              Receita Paga
             </span>
-            <div className="h-9 w-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-              <TrendingUp className="h-4 w-4" />
+            <div className="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+              <TrendingUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              R$ {stats.arrecadado.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            <div className="text-lg sm:text-3xl font-bold tabular-nums text-foreground truncate">
+              R$ {stats.arrecadado.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-emerald-400 font-medium flex items-center gap-1.5 mt-2">
-              <ArrowUpRight className="h-3.5 w-3.5" />
-              Consolidado do período
+            <p className="text-[10px] sm:text-xs text-emerald-400 font-medium flex items-center gap-1 mt-1.5 sm:mt-2 truncate">
+              <ArrowUpRight className="h-3 w-3 shrink-0" />
+              Consolidado
             </p>
           </div>
         </Card>
 
         {/* Pendências / Em Aberto */}
-        <Card className="p-5 space-y-3">
+        <Card className="p-3.5 sm:p-5 space-y-2 sm:space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              A Receber / Em Aberto
+            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider line-clamp-1">
+              Em Aberto
             </span>
-            <div className="h-9 w-9 rounded-lg bg-status-danger-bg border border-destructive/20 flex items-center justify-center text-status-danger-ink">
-              <AlertCircle className="h-4 w-4" />
+            <div className="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-status-danger-bg border border-destructive/20 flex items-center justify-center text-status-danger-ink shrink-0">
+              <AlertCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold tabular-nums text-status-danger-ink">
-              R$ {stats.inadimplentesValor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            <div className="text-lg sm:text-3xl font-bold tabular-nums text-status-danger-ink truncate">
+              R$ {stats.inadimplentesValor.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-muted-foreground mt-2">
-              {stats.atrasadasCount} locações com devolução vencida
+            <p className="text-[10px] sm:text-xs text-muted-foreground mt-1.5 sm:mt-2 truncate">
+              {stats.atrasadasCount} vencidas
             </p>
           </div>
         </Card>
 
         {/* Previsão de Faturamento */}
         <Card
-          className="p-5 space-y-3 cursor-pointer hover:border-primary/50 transition-colors"
+          className="p-3.5 sm:p-5 space-y-2 sm:space-y-3 cursor-pointer hover:border-primary/50 transition-colors"
           onClick={() => router.push('/relatorios')}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Estimativa de Caixa
+            <span className="text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider line-clamp-1">
+              Est. Caixa
             </span>
-            <div className="h-9 w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-              <Layers className="h-4 w-4" />
+            <div className="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+              <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              R$ {stats.receitaEsperada.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            <div className="text-lg sm:text-3xl font-bold tabular-nums text-foreground truncate">
+              R$ {stats.receitaEsperada.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
             </div>
-            <p className="text-xs text-primary font-medium flex items-center gap-1 mt-2">
-              Ver relatórios detalhados <ArrowUpRight className="h-3.5 w-3.5" />
+            <p className="text-[10px] sm:text-xs text-primary font-medium flex items-center gap-1 mt-1.5 sm:mt-2 truncate">
+              Ver mais <ArrowUpRight className="h-3 w-3 shrink-0" />
             </p>
           </div>
         </Card>

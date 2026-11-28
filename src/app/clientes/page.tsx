@@ -49,29 +49,35 @@ export default function ClientesPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <Button
-            type="button"
-            onClick={exportPDF}
-            variant="outline"
-            className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
-          >
-            <Download className="h-4 w-4 mr-1.5 text-destructive" />
-            PDF
-          </Button>
-          <Button
-            type="button"
-            onClick={exportExcel}
-            variant="outline"
-            className="min-h-[44px] flex-1 sm:flex-none whitespace-nowrap"
-          >
-            <Download className="h-4 w-4 mr-1.5 text-success" />
-            Excel
-          </Button>
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5">
+            <Button
+              type="button"
+              onClick={exportPDF}
+              variant="outline"
+              size="sm"
+              title="Exportar base em PDF"
+              className="min-h-[40px] px-2.5 text-xs whitespace-nowrap"
+            >
+              <Download className="h-3.5 w-3.5 mr-1 text-destructive" />
+              PDF
+            </Button>
+            <Button
+              type="button"
+              onClick={exportExcel}
+              variant="outline"
+              size="sm"
+              title="Exportar base em Excel"
+              className="min-h-[40px] px-2.5 text-xs whitespace-nowrap"
+            >
+              <Download className="h-3.5 w-3.5 mr-1 text-success" />
+              Excel
+            </Button>
+          </div>
           <Button
             type="button"
             onClick={() => handleOpenModal()}
-            className="min-h-[44px] w-full sm:w-auto whitespace-nowrap"
+            className="min-h-[40px] sm:min-h-[44px] flex-1 sm:flex-none whitespace-nowrap font-semibold"
           >
             <Plus className="h-4 w-4 mr-1.5" />
             Novo Cliente
